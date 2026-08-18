@@ -107,9 +107,12 @@ void handleAudio() {
     return;
   }
 
-  String path = "/" + String(h) + ".mp3";
+  // Yahan String hatakar char array aur snprintf ka use kiya gaya hai (GitHub / ArduinoDroid error fix)
+  char path[16];
+  snprintf(path, sizeof(path), "/%d.mp3", h);
+
   if (!SD_MMC.exists(path)) {
-    server.send(404, "text/plain", "Voice file missing: " + path);
+    server.send(404, "text/plain", "Voice file missing");
     return;
   }
 
